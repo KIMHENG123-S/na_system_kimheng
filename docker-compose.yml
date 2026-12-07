@@ -16,3 +16,23 @@ services:
     container_name: na_system_kimheng_client
     ports:
       - "8102:80"
+  postgresql:
+    build:
+      context: .
+      dockerfile: postgresql/dockerfile
+    container_name: postgresql
+    environment:
+      - POSTGRES_USER=$POSTGRES_USER
+      - POSTGRES_PASSWORD=$POSTGRES_PASSWORD
+      - POSTGRES_DB=database
+
+    ports:
+      - "5432:5432"
+
+  fastapi:
+    build:
+      context: .
+      dockerfile: fastapi/Dockerfile
+    ports: 
+      - "7000:8000"
+
